@@ -1,0 +1,16 @@
+# credenciais
+.env
+
+# ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# dados gerados localmente
+exports/
+logs/
+_temp/
+_debug/
+_browser_profile/
+_state.json
+_automation.lock

@@ -1,0 +1,52 @@
+{
+  "evo": {
+    "login_url": "https://evo5.w12app.com.br/#/acesso/login/autenticacao",
+    "checkin_url": ""
+  },
+
+  "paths": {
+    "export_dir": "C:\\Academia\\Checkins",
+    "temp_dir": "C:\\Academia\\Checkins\\_temp",
+    "log_file": "C:\\Academia\\Checkins\\automation.log",
+    "debug_dir": "C:\\Academia\\Checkins\\_debug",
+    "browser_profile_dir": "C:\\Academia\\Checkins\\_browser_profile",
+    "state_file": "C:\\Academia\\Checkins\\_state.json",
+    "lock_file": "C:\\Academia\\Checkins\\_automation.lock"
+  },
+
+  "output": {
+    "xlsx_name": "checkins.xlsx",
+    "csv_name": "checkins.csv",
+    "csv_separator": ";",
+    "csv_encoding": "utf-8-sig"
+  },
+
+  "schedule": {
+    "start_time": "06:05",
+    "end_time": "21:00",
+    "interval_minutes": 10,
+    "run_immediately_on_start": true
+  },
+
+  "aggregators": ["Wellhub", "TotalPass"],
+
+  "browser": {
+    "headless": false,
+    "offscreen_window": true,
+    "navigation_timeout_ms": 60000,
+    "action_timeout_ms": 20000,
+    "download_timeout_ms": 120000,
+    "restart_after_consecutive_failures": 3
+  },
+
+  "selectors": {
+    "login_user": "input#usuario",
+    "login_password": "input#senha",
+    "login_button": "button.evo-button.primary",
+    "menu_gerencial": "text=/^\\s*Gerencial\\s*$/",
+    "menu_agregadores": "text=/^\\s*Agregadores\\s*$/",
+    "menu_checkin": "text=/^\\s*Check-?in\\s*$/i",
+    "export_icon": "button.mat-icon-button mat-icon.material-icons:text-is(\"get_app\")",
+    "export_confirm_button": "button:has-text(\"Exportar\")"
+  }
+}
